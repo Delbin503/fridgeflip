@@ -227,7 +227,7 @@
     {
       bg: '#9ADBB5', title: 'Get meals you can cook tonight',
       text: 'Matched to your ingredients, time and equipment — and checked against your allergies.',
-      art: '<div class="mini-card"><span class="mt">🍳</span><span><b>Egg fried rice</b><small>20 min · ready</small></span><span class="mp">100%</span></div><div class="mini-card two"><span class="mt" style="background:#FFE2E7">🍅</span><span><b>Tomato & egg</b><small>15 min · 1 to buy</small></span><span class="mp">86%</span></div>',
+      art: '<div class="mini-card"><span class="mt">🍳</span><span><b>Egg fried rice</b><small>20 min · ready</small></span><span class="mp">100%</span></div><div class="mini-card second"><span class="mt" style="background:#FFE2E7">🍅</span><span><b>Tomato & egg</b><small>15 min · 1 to buy</small></span><span class="mp">86%</span></div>',
     },
     {
       bg: '#AFC0FF', title: "Buy only what's missing",
@@ -250,7 +250,7 @@
           </div>
           <div class="onb-foot">
             <button class="btn primary block" type="button" data-onb="next">Let's start</button>
-            <p class="fine">Takes about a minute</p>
+            <div class="foot-slot"><p class="fine">Takes about a minute</p></div>
           </div>
         </div>`;
     }
@@ -272,10 +272,12 @@
             <p class="lead">${s.text}</p>
           </div>
           <div class="onb-foot">
-            <div class="dots" role="tablist" aria-label="Intro slides">
-              ${INTRO.map((_, n) => `<button type="button" class="${n === i ? 'on' : ''}" data-slide="${n}" aria-label="Slide ${n + 1}" ${n === i ? 'aria-current="true"' : ''}></button>`).join('')}
-            </div>
             <button class="btn primary block" type="button" data-onb="intro-next">${last ? "Let's set you up" : 'Next'}</button>
+            <div class="foot-slot">
+              <div class="dots" role="tablist" aria-label="Intro slides">
+                ${INTRO.map((_, n) => `<button type="button" class="${n === i ? 'on' : ''}" data-slide="${n}" aria-label="Slide ${n + 1}" ${n === i ? 'aria-current="true"' : ''}></button>`).join('')}
+              </div>
+            </div>
           </div>
         </div>`;
     }
@@ -302,7 +304,7 @@
           </div>
           <div class="onb-foot">
             <button class="btn primary block" type="button" data-onb="finish">Add my first ingredients</button>
-            <button class="btn ghost block" type="button" data-onb="finish-sample">Try with a sample fridge</button>
+            <div class="foot-slot"><button class="btn secondary block" type="button" data-onb="finish-sample">Try with a sample fridge</button></div>
           </div>
         </div>`;
     }
@@ -358,7 +360,7 @@
         <div class="onb-body">${body}</div>
         <div class="onb-foot">
           <button class="btn primary block" type="button" data-onb="next" ${canGo ? '' : 'disabled'}>Continue</button>
-          ${step === 4 ? `<p class="fine" id="allergy-hint" style="text-align:center" ${canGo ? 'hidden' : ''}>Choose your allergies, or “I have no food allergies”.</p>` : ''}
+          <div class="foot-slot">${step === 4 ? `<p class="fine" id="allergy-hint" ${canGo ? 'hidden' : ''}>Choose your allergies, or “I have no food allergies”.</p>` : ''}</div>
         </div>
       </div>`;
   }
@@ -529,8 +531,8 @@
               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest" enterkeyhint="done">
             <ul class="suggest" id="suggest" role="listbox" hidden></ul>
           </div>
-          <button type="button" class="scan-btn" data-scan-open aria-label="Scan a barcode" title="Scan a barcode">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M8 8v8M11 8v8M14 8v8M17 8v8"/></svg>
+          <button type="button" class="scan-btn" data-scan-open aria-label="Scan groceries with the camera" title="Scan groceries">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.2-1.8A1.5 1.5 0 0 1 10.6 3.5h2.8a1.5 1.5 0 0 1 1.3.7L15.9 6h1.6A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.5"/></svg>
           </button>
           </div>
           <input class="input" id="ing-qty" type="number" inputmode="decimal" min="0" step="any" placeholder="Amt" aria-label="Amount">
@@ -545,11 +547,14 @@
       <div class="section">
         ${state.inventory.length ? `
           <div class="section-head"><h2 class="h2">In your fridge</h2><span class="muted small">${plural(state.inventory.length, 'item')}</span></div>
-          <ul class="inv">${items}</ul>
-          <button class="btn primary block" type="button" data-goto="meals" style="margin-top:22px">Find meals →</button>`
+          <ul class="inv">${items}</ul>`
         : `<div class="empty">${mascot(90, true)}<h3>Nothing here yet</h3><p>Scan your groceries, search, or tap a chip to add what you have.</p><button class="btn primary" type="button" data-scan-open>📷 Scan groceries</button></div>`}
       </div>
-      </div>`;
+      </div>
+      ${state.inventory.length ? `<div class="action-bar">
+        <button class="btn primary block" type="button" data-goto="meals">Find meals →</button>
+        <div class="foot-slot"><p class="fine">${plural(state.inventory.length, 'item')} in your fridge${state.inventory.some((x) => x.useSoon) ? ` · ${state.inventory.filter((x) => x.useSoon).length} to use soon` : ''}</p></div>
+      </div>` : ''}`;
   }
 
   // in-app autocomplete (replaces the browser's native dropdown)
@@ -652,12 +657,14 @@
         }).join('')}</ul>`
         : `<div class="all-good">🎉 You have everything — time to cook!</div>`}
       </div>
-      <div class="actions">
-        ${list.length ? '<button class="btn primary full" type="button" data-share>Share list</button>' : ''}
-        <button class="btn soft" type="button" data-cooked>I cooked it</button>
-        <button class="btn soft" type="button" data-unchoose>Change meal</button>
+      <p class="fine list-note">“I cooked it” takes the used amounts out of your fridge.</p>
       </div>
-      <p class="fine list-note" style="margin-top:14px;text-align:center">“I cooked it” takes the used amounts out of your fridge.</p>
+      <div class="action-bar">
+        ${list.length
+          ? `<button class="btn primary block" type="button" data-share>Share list</button>
+             <div class="foot-slot two"><button class="btn secondary" type="button" data-cooked>I cooked it</button><button class="btn secondary" type="button" data-unchoose>Change meal</button></div>`
+          : `<button class="btn primary block" type="button" data-cooked>I cooked it</button>
+             <div class="foot-slot two"><button class="btn secondary" type="button" data-open="${recipe.id}">View recipe</button><button class="btn secondary" type="button" data-unchoose>Change meal</button></div>`}
       </div>`;
   }
 
@@ -746,7 +753,7 @@
         </ul>
         <div class="confirm-actions">
           <button class="btn danger block" type="button" data-logout-confirm>Log out</button>
-          <button class="btn ghost block" type="button" data-close-sheet>Stay logged in</button>
+          <button class="btn secondary block" type="button" data-close-sheet>Stay logged in</button>
         </div>
       </div>`;
   }
@@ -762,6 +769,7 @@
         </div>
         <div class="onb-foot">
           <button class="btn primary block" type="button" data-start-again>Start again</button>
+          <div class="foot-slot"></div>
         </div>
       </div>`;
   }
@@ -813,8 +821,9 @@
       </div>
       <div class="sheet-cta">
         ${ev.excluded
-          ? '<button class="btn soft block" type="button" data-close-sheet>Back to meals</button>'
-          : `<button class="btn primary block" type="button" data-choose="${recipe.id}">Cook this${n ? ` · ${plural(n, 'item')} to buy` : ''}</button>`}
+          ? '<button class="btn primary block" type="button" data-close-sheet>Back to meals</button><div class="foot-slot"></div>'
+          : `<button class="btn primary block" type="button" data-choose="${recipe.id}">Cook this${n ? ` · ${plural(n, 'item')} to buy` : ''}</button>
+             <div class="foot-slot"><button class="btn secondary block" type="button" data-close-sheet>Not now</button></div>`}
       </div>`;
     if (wrap.hidden) {
       wrap.hidden = false;
@@ -823,16 +832,21 @@
     }
   }
 
-  // ---------- barcode scanner ----------
-  // Camera → barcode (native BarcodeDetector, or the ZXing library on iPhone/iPad)
-  // → Open Food Facts lookup → matched to one of our ingredients → added to the fridge.
+  // ---------- scanner: photo (AI) + barcode ----------
+  // Photo: snap or upload a picture → /api/scan (Claude, on the server) lists the food it sees
+  //        → the user ticks what to add, fixes names/amounts → added to the fridge.
+  // Barcode: camera reads a product barcode → Open Food Facts lookup → one item.
   const ZXING_URL = 'https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';
   const OFF_ALLERGEN = {
     'en:milk': 'milk', 'en:eggs': 'eggs', 'en:fish': 'fish', 'en:crustaceans': 'shellfish', 'en:molluscs': 'shellfish',
     'en:nuts': 'treenuts', 'en:peanuts': 'peanuts', 'en:gluten': 'wheat', 'en:soybeans': 'soybeans', 'en:sesame-seeds': 'sesame',
   };
   const SORTED_INGS = Object.entries(INGREDIENTS).sort((a, b) => a[1].name.localeCompare(b[1].name));
-  const scan = { open: false, mode: 'scanning', code: '', product: null, match: '', qty: null, error: '', added: 0, stream: null, reader: null, timer: null, busy: false };
+  const scan = {
+    open: false, kind: 'photo', mode: 'camera', error: '', added: 0, stream: null, reader: null, timer: null, busy: false,
+    code: '', product: null, match: '', qty: null, // barcode
+    photo: '', items: [], // photo: [{name, id, qty, on, confidence}]
+  };
   let zxingPromise = null;
 
   function loadZXing() {
@@ -854,9 +868,12 @@
       return new window.BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e'].filter((f) => formats.includes(f)) });
     } catch (e) { return null; }
   }
+  const cameraError = (e) => (e && e.message === 'scanner-load' ? 'offline'
+    : e && (e.name === 'NotAllowedError' || e.name === 'SecurityError') ? 'denied'
+      : e && (e.name === 'NotFoundError' || e.name === 'OverconstrainedError') ? 'nocamera' : 'other');
 
-  function openScanner() {
-    scan.open = true; scan.added = 0; scan.mode = 'scanning';
+  function openScanner(kind = 'photo') {
+    scan.open = true; scan.added = 0;
     let el = $('#scanner');
     if (!el) {
       el = document.createElement('section');
@@ -868,11 +885,15 @@
       el.innerHTML = `
         <div class="scan-top">
           <button class="scan-icon-btn" type="button" data-scan-close aria-label="Close scanner">✕</button>
-          <span class="scan-title-top">Scan groceries</span>
+          <div class="scan-tabs" role="tablist" aria-label="Scan mode">
+            <button type="button" role="tab" data-scan-kind="photo">📷 Photo</button>
+            <button type="button" role="tab" data-scan-kind="barcode">▦ Barcode</button>
+          </div>
           <span class="scan-count" id="scan-count" aria-live="polite"></span>
         </div>
         <div class="scan-view">
           <video id="scan-video" playsinline muted autoplay></video>
+          <img id="scan-photo" alt="Your photo" hidden>
           <div class="scan-frame" aria-hidden="true"><i class="laser"></i></div>
         </div>
         <div class="scan-panel" id="scan-panel"></div>`;
@@ -880,7 +901,21 @@
     }
     el.hidden = false;
     document.body.classList.add('scanning');
-    startCamera();
+    switchKind(kind);
+  }
+
+  function switchKind(kind) {
+    stopCamera();
+    scan.kind = kind; scan.error = ''; scan.busy = false;
+    const el = $('#scanner');
+    el.classList.toggle('kind-photo', kind === 'photo');
+    el.classList.toggle('kind-barcode', kind === 'barcode');
+    $$('.scan-tabs [data-scan-kind]', el).forEach((b) => {
+      const on = b.dataset.scanKind === kind;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    if (kind === 'photo') startPhotoCamera(); else startCamera();
   }
 
   function closeScanner() {
@@ -891,11 +926,131 @@
     document.body.classList.remove('scanning');
     const n = scan.added;
     commit();
-    if (n) toast(`Added ${plural(n, 'item')} from the scanner`);
+    if (n) toast(`Added ${plural(n, 'item')} to your fridge`);
   }
 
+  function stopCamera() {
+    clearTimeout(scan.timer);
+    if (scan.reader) { try { scan.reader.reset(); } catch (e) { /* ignore */ } scan.reader = null; }
+    if (scan.stream) { scan.stream.getTracks().forEach((t) => t.stop()); scan.stream = null; }
+    const v = $('#scan-video');
+    if (v) { try { v.pause(); } catch (e) { /* ignore */ } v.srcObject = null; }
+  }
+
+  function showPhoto(src) {
+    const img = $('#scan-photo');
+    if (!img) return;
+    if (src) { img.src = src; img.hidden = false; } else { img.hidden = true; img.removeAttribute('src'); }
+  }
+
+  // ----- photo mode -----
+  async function startPhotoCamera() {
+    scan.mode = 'camera'; scan.photo = ''; scan.items = [];
+    showPhoto('');
+    renderScanPanel();
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { scan.mode = 'camera-error'; scan.error = 'unsupported'; renderScanPanel(); return; }
+    try {
+      scan.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
+      if (!scan.open || scan.kind !== 'photo') { stopCamera(); return; }
+      const v = $('#scan-video');
+      v.srcObject = scan.stream;
+      await v.play().catch(() => {});
+    } catch (e) {
+      stopCamera();
+      if (!scan.open) return;
+      scan.mode = 'camera-error'; scan.error = cameraError(e); renderScanPanel();
+    }
+  }
+
+  function toJpeg(source, w, h) {
+    const max = 1280; // plenty for spotting food, small enough to upload quickly
+    const s = Math.min(1, max / Math.max(w, h));
+    const c = document.createElement('canvas');
+    c.width = Math.round(w * s); c.height = Math.round(h * s);
+    c.getContext('2d').drawImage(source, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.82);
+  }
+
+  function snapPhoto() {
+    const v = $('#scan-video');
+    if (!v || !v.videoWidth) { toast('Camera is still starting — try again'); return; }
+    if (navigator.vibrate) navigator.vibrate(30);
+    analyzePhoto(toJpeg(v, v.videoWidth, v.videoHeight));
+  }
+
+  async function photoFromFile(file) {
+    if (!file || !/^image\//.test(file.type)) { toast('Please choose a photo'); return; }
+    try {
+      let src;
+      if ('createImageBitmap' in window) {
+        const bmp = await createImageBitmap(file);
+        src = toJpeg(bmp, bmp.width, bmp.height);
+        bmp.close && bmp.close();
+      } else {
+        const url = URL.createObjectURL(file);
+        const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+        src = toJpeg(img, img.naturalWidth, img.naturalHeight);
+        URL.revokeObjectURL(url);
+      }
+      analyzePhoto(src);
+    } catch (e) { toast("Couldn't open that photo"); }
+  }
+
+  async function analyzePhoto(dataUrl) {
+    stopCamera();
+    scan.photo = dataUrl; scan.mode = 'analyzing'; scan.items = [];
+    showPhoto(dataUrl);
+    renderScanPanel();
+    let status = 0, body = null;
+    try {
+      const res = await fetch('api/scan', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          image: dataUrl.split(',')[1],
+          mediaType: 'image/jpeg',
+          ingredients: SORTED_INGS.map(([id, x]) => ({ id, name: x.name, unit: x.unit })),
+        }),
+      });
+      status = res.status;
+      body = await res.json().catch(() => null);
+    } catch (e) { status = -1; }
+    if (!scan.open || scan.kind !== 'photo' || scan.photo !== dataUrl) return;
+
+    if (status === 200 && body && Array.isArray(body.items)) {
+      scan.items = body.items
+        .filter((it) => it && typeof it.name === 'string' && it.name.trim())
+        .map((it) => {
+          const id = INGREDIENTS[it.ingredient_id] ? it.ingredient_id : '__custom';
+          const qty = typeof it.quantity === 'number' && it.quantity > 0 ? round1(it.quantity) : null;
+          return { name: it.name.trim().slice(0, 40), id, qty, confidence: it.confidence || 'medium', on: it.confidence !== 'low' };
+        });
+      if (!scan.items.length) { scan.mode = 'photo-error'; scan.error = 'nothing'; } else scan.mode = 'review';
+    } else {
+      scan.mode = 'photo-error';
+      scan.error = status === -1 ? 'offline'
+        : status === 501 || status === 404 || status === 405 ? 'not_configured'
+          : status === 429 ? 'busy' : status === 413 ? 'too_big' : status === 422 ? 'refused' : 'failed';
+    }
+    renderScanPanel();
+  }
+
+  function addPhotoItems() {
+    const picked = scan.items.filter((it) => it.on);
+    if (!picked.length) { toast('Tick at least one item to add'); return; }
+    for (const it of picked) {
+      const name = it.id === '__custom' ? it.name : INGREDIENTS[it.id].name;
+      const unit = it.id === '__custom' ? 'pcs' : INGREDIENTS[it.id].unit;
+      if (addItem(name, it.qty ?? '', unit)) scan.added += 1;
+    }
+    save();
+    closeScanner();
+  }
+
+  // ----- barcode mode -----
   async function startCamera() {
     scan.mode = 'scanning'; scan.error = ''; scan.busy = false;
+    showPhoto('');
     renderScanPanel();
     const video = $('#scan-video');
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -903,10 +1058,10 @@
     }
     try {
       const det = await nativeDetector();
-      if (!scan.open) return;
+      if (!scan.open || scan.kind !== 'barcode') return;
       if (det) {
         scan.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
-        if (!scan.open) { stopCamera(); return; }
+        if (!scan.open || scan.kind !== 'barcode') { stopCamera(); return; }
         video.srcObject = scan.stream;
         await video.play().catch(() => {});
         const tick = async () => {
@@ -920,7 +1075,7 @@
         tick();
       } else {
         await loadZXing();
-        if (!scan.open) return;
+        if (!scan.open || scan.kind !== 'barcode') return;
         const Z = window.ZXing;
         const hints = new Map();
         hints.set(Z.DecodeHintType.POSSIBLE_FORMATS, [Z.BarcodeFormat.EAN_13, Z.BarcodeFormat.EAN_8, Z.BarcodeFormat.UPC_A, Z.BarcodeFormat.UPC_E]);
@@ -932,20 +1087,9 @@
     } catch (e) {
       stopCamera();
       if (!scan.open) return;
-      scan.mode = 'camera-error';
-      scan.error = e && e.message === 'scanner-load' ? 'offline'
-        : e && (e.name === 'NotAllowedError' || e.name === 'SecurityError') ? 'denied'
-          : e && (e.name === 'NotFoundError' || e.name === 'OverconstrainedError') ? 'nocamera' : 'other';
+      scan.mode = 'camera-error'; scan.error = cameraError(e);
       renderScanPanel();
     }
-  }
-
-  function stopCamera() {
-    clearTimeout(scan.timer);
-    if (scan.reader) { try { scan.reader.reset(); } catch (e) { /* ignore */ } scan.reader = null; }
-    if (scan.stream) { scan.stream.getTracks().forEach((t) => t.stop()); scan.stream = null; }
-    const v = $('#scan-video');
-    if (v) { try { v.pause(); } catch (e) { /* ignore */ } v.srcObject = null; }
   }
 
   function onCode(raw) {
@@ -1018,13 +1162,129 @@
     return { contains, traces };
   }
 
+  function addScanned(then) {
+    const sel = $('#scan-ing');
+    const choice = sel ? sel.value : '';
+    if (!choice) { toast('Choose what this product is first'); sel?.focus(); return; }
+    const qtyRaw = $('#scan-qty')?.value ?? '';
+    const name = choice === '__custom' ? productName(scan.product) : INGREDIENTS[choice].name;
+    const unit = choice === '__custom' ? 'pcs' : INGREDIENTS[choice].unit;
+    const added = addItem(name, qtyRaw, unit);
+    if (!added) return;
+    save();
+    scan.added += 1;
+    toast(`Added ${added}`);
+    if (then === 'done') closeScanner();
+    else startCamera();
+  }
+
+  // ----- panel -----
+  const ingOptions = (selected, customName) => `
+    <option value="">Choose an ingredient…</option>
+    ${SORTED_INGS.map(([id, x]) => `<option value="${id}" ${id === selected ? 'selected' : ''}>${ingEmoji(id)} ${esc(x.name)}</option>`).join('')}
+    ${customName ? `<option value="__custom" ${selected === '__custom' ? 'selected' : ''}>🛒 Keep as “${esc(customName.slice(0, 30))}”</option>` : ''}`;
+
+  const allergyTag = (id) => {
+    if (!id || id === '__custom') return '';
+    const hit = (INGREDIENTS[id].allergens || []).filter((a) => state.allergies.includes(a));
+    return hit.length ? `<span class="tag warn">Contains ${esc(hit.map((a) => ALLERGEN_LABEL[a].toLowerCase()).join(', '))}</span>` : '';
+  };
+
+  function photoAddLabel() {
+    const n = scan.items.filter((it) => it.on).length;
+    return n ? `Add ${plural(n, 'item')} to fridge` : 'Tick items to add';
+  }
+
   function renderScanPanel() {
     const panel = $('#scan-panel');
     if (!panel) return;
+    const el = $('#scanner');
     $('#scan-count').textContent = scan.added ? `${scan.added} added` : '';
-    $('#scanner').classList.toggle('has-result', scan.mode !== 'scanning');
-    const manualBtn = '<button class="btn ghost block" type="button" data-scan-manual>⌨️ Type the barcode instead</button>';
+    el.classList.toggle('has-result', !['scanning', 'camera'].includes(scan.mode));
+    el.classList.toggle('tall', scan.mode === 'review');
+    const camMsg = {
+      denied: ['Camera access is blocked', 'Allow camera access for this site in your browser settings and try again.'],
+      nocamera: ['No camera found', "This device doesn't seem to have a camera."],
+      unsupported: ["Camera isn't available here", 'The live camera needs a secure (https) page.'],
+      offline: ["Couldn't load the scanner", 'Check your internet connection and try again.'],
+      other: ["Couldn't start the camera", 'Another app might be using it. Try again.'],
+    };
 
+    if (scan.kind === 'photo') {
+      const fileBtn = (label, cls) => `<label class="btn ${cls} block file-btn">${label}<input type="file" accept="image/*" capture="environment" id="photo-file" hidden></label>`;
+      if (scan.mode === 'camera') {
+        panel.innerHTML = `
+          <p class="scan-h">Snap your fridge or groceries</p>
+          <p class="scan-sub">Fit everything in the shot. I'll list what I see and you choose what to add.</p>
+          <div class="shutter-row">
+            <label class="round-file" aria-label="Upload a photo" title="Upload a photo">🖼<input type="file" accept="image/*" id="photo-file" hidden></label>
+            <button class="shutter" type="button" data-photo-snap aria-label="Take photo"><span></span></button>
+            <span class="round-file ghost" aria-hidden="true"></span>
+          </div>`;
+      } else if (scan.mode === 'camera-error') {
+        const m = camMsg[scan.error] || camMsg.other;
+        panel.innerHTML = `
+          <div class="callout warn" style="margin-top:0"><span class="ic">📷</span><div><b>${m[0]}</b>${m[1]} You can still take or choose a photo.</div></div>
+          <div class="scan-actions">
+            ${fileBtn('📷 Take or choose a photo', 'primary')}
+            <div class="foot-slot"><button class="btn secondary block" type="button" data-photo-retake>Try the live camera again</button></div>
+          </div>`;
+      } else if (scan.mode === 'analyzing') {
+        panel.innerHTML = `<div class="scan-loading"><span class="spinner" aria-hidden="true"></span><p class="scan-h">Finding ingredients…</p><p class="scan-sub" style="margin:0">This usually takes a few seconds.</p></div>`;
+      } else if (scan.mode === 'photo-error') {
+        const m = {
+          nothing: ["I couldn't spot any food", 'Try again closer, with the fridge light on and the labels facing the camera.'],
+          not_configured: ["Photo scanning isn't switched on yet", 'The app needs an AI key on its server (see the README). You can use the barcode tab or search for now.'],
+          busy: ['Lots of people are scanning', 'Wait a moment and try again.'],
+          offline: ['No internet connection', 'Check your connection and try again.'],
+          too_big: ['That photo is too large', 'Try a different photo.'],
+          refused: ["I couldn't read this photo", 'Try a different photo of your food.'],
+          failed: ['Something went wrong', 'Please try again in a moment.'],
+        }[scan.error] || ['Something went wrong', 'Please try again.'];
+        panel.innerHTML = `
+          <div class="callout ${scan.error === 'nothing' ? '' : 'warn'}" style="margin-top:0"><span class="ic">${scan.error === 'nothing' ? '🔎' : '⚠️'}</span><div><b>${m[0]}</b>${m[1]}</div></div>
+          <div class="scan-actions">
+            <button class="btn primary block" type="button" data-photo-retake>Retake photo</button>
+            <div class="foot-slot"><button class="btn secondary block" type="button" data-scan-kind="barcode">Scan a barcode instead</button></div>
+          </div>`;
+      } else if (scan.mode === 'review') {
+        panel.innerHTML = `
+          <p class="scan-h">Found ${plural(scan.items.length, 'item')}</p>
+          <p class="scan-sub">Untick anything you don't want, and fix names or amounts if I got them wrong.</p>
+          <ul class="detect-list">
+            ${scan.items.map((it, i) => {
+              const unit = it.id && it.id !== '__custom' ? INGREDIENTS[it.id].unit : 'pcs';
+              return `
+              <li class="det ${it.on ? 'on' : ''}" data-det-row="${i}">
+                <label class="det-check" aria-label="Add ${esc(it.name)}"><input type="checkbox" data-det="${i}" ${it.on ? 'checked' : ''}><span class="box"></span></label>
+                <div class="det-main">
+                  <div class="det-top">
+                    <span class="det-emo" aria-hidden="true">${it.id && it.id !== '__custom' ? ingEmoji(it.id) : '🛒'}</span>
+                    <b>${esc(it.name)}</b>
+                    ${it.confidence === 'low' ? '<span class="tag info">Not sure</span>' : ''}
+                    <span class="det-allergy">${allergyTag(it.id)}</span>
+                  </div>
+                  <div class="det-row">
+                    <select class="input" data-det-ing="${i}" aria-label="Add ${esc(it.name)} as">${ingOptions(it.id, it.name)}</select>
+                    <div class="qty-wrap"><input class="input" type="number" inputmode="decimal" min="0" step="any" data-det-qty="${i}" value="${it.qty ?? ''}" placeholder="?" aria-label="Amount of ${esc(it.name)}"><span data-det-unit="${i}">${esc(unit)}</span></div>
+                  </div>
+                </div>
+              </li>`;
+            }).join('')}
+          </ul>
+          <div class="scan-actions sticky">
+            <button class="btn primary block" type="button" data-photo-add>${photoAddLabel()}</button>
+            <div class="foot-slot two">
+              <button class="btn secondary" type="button" data-photo-retake>Retake</button>
+              <button class="btn secondary" type="button" data-photo-all>${scan.items.every((it) => it.on) ? 'Select none' : 'Select all'}</button>
+            </div>
+          </div>`;
+      }
+      return;
+    }
+
+    // barcode
+    const manualBtn = '<button class="btn secondary block" type="button" data-scan-manual>⌨️ Type the barcode instead</button>';
     if (scan.mode === 'scanning') {
       panel.innerHTML = `
         <p class="scan-h">Point at a barcode</p>
@@ -1038,23 +1298,17 @@
           <input class="input" id="manual-code" inputmode="numeric" pattern="[0-9]*" maxlength="14" placeholder="8 or 13 digits" aria-label="Barcode number" required>
           <button class="btn primary sm" type="submit">Look up</button>
         </form>
-        <button class="btn ghost block" type="button" data-scan-retry>📷 Back to camera</button>`;
+        <button class="btn secondary block" type="button" data-scan-retry>📷 Back to camera</button>`;
       setTimeout(() => $('#manual-code')?.focus(), 50);
     } else if (scan.mode === 'loading') {
       panel.innerHTML = `<div class="scan-loading"><span class="spinner" aria-hidden="true"></span><p class="scan-h">Looking up ${esc(scan.code)}…</p></div>`;
     } else if (scan.mode === 'camera-error') {
-      const msg = {
-        denied: ['Camera access is blocked', 'Allow camera access for this site in your browser settings, then try again. You can also type the barcode.'],
-        nocamera: ['No camera found', "This device doesn't seem to have a camera. Type the barcode instead."],
-        unsupported: ["Camera isn't available here", 'Scanning needs a secure (https) page and a browser with camera support. Type the barcode instead.'],
-        offline: ["Couldn't load the scanner", 'Check your internet connection and try again, or type the barcode.'],
-        other: ["Couldn't start the camera", 'Another app might be using it. Try again, or type the barcode.'],
-      }[scan.error] || ['Camera problem', 'Type the barcode instead.'];
+      const m = camMsg[scan.error] || camMsg.other;
       panel.innerHTML = `
-        <div class="callout warn" style="margin-top:0"><span class="ic">📷</span><div><b>${msg[0]}</b>${msg[1]}</div></div>
+        <div class="callout warn" style="margin-top:0"><span class="ic">📷</span><div><b>${m[0]}</b>${m[1]} You can also type the barcode.</div></div>
         <div class="scan-actions">
           <button class="btn primary block" type="button" data-scan-manual>⌨️ Type the barcode</button>
-          <button class="btn ghost block" type="button" data-scan-retry>Try the camera again</button>
+          <div class="foot-slot"><button class="btn secondary block" type="button" data-scan-retry>Try the camera again</button></div>
         </div>`;
     } else {
       const p = scan.product;
@@ -1083,11 +1337,7 @@
         <div class="scan-form">
           <div class="field">
             <label for="scan-ing">Add to fridge as</label>
-            <select class="input" id="scan-ing">
-              <option value="">Choose an ingredient…</option>
-              ${SORTED_INGS.map(([id, x]) => `<option value="${id}" ${id === scan.match ? 'selected' : ''}>${ingEmoji(id)} ${esc(x.name)}</option>`).join('')}
-              ${name ? `<option value="__custom">🛒 Something else (“${esc(name.slice(0, 30))}”)</option>` : ''}
-            </select>
+            <select class="input" id="scan-ing">${ingOptions(scan.match, name)}</select>
           </div>
           <div class="field qty-field">
             <label for="scan-qty">Amount</label>
@@ -1096,28 +1346,12 @@
         </div>
         <div class="scan-actions">
           <button class="btn primary block" type="button" data-scan-add="next">Add & scan next</button>
-          <div class="two">
-            <button class="btn soft" type="button" data-scan-add="done">Add & finish</button>
-            <button class="btn ghost" type="button" data-scan-retry>Rescan</button>
+          <div class="foot-slot two">
+            <button class="btn secondary" type="button" data-scan-add="done">Add & finish</button>
+            <button class="btn secondary" type="button" data-scan-retry>Rescan</button>
           </div>
         </div>`;
     }
-  }
-
-  function addScanned(then) {
-    const sel = $('#scan-ing');
-    const choice = sel ? sel.value : '';
-    if (!choice) { toast('Choose what this product is first'); sel?.focus(); return; }
-    const qtyRaw = $('#scan-qty')?.value ?? '';
-    const name = choice === '__custom' ? productName(scan.product) : INGREDIENTS[choice].name;
-    const unit = choice === '__custom' ? 'pcs' : INGREDIENTS[choice].unit;
-    const added = addItem(name, qtyRaw, unit);
-    if (!added) return;
-    save();
-    scan.added += 1;
-    toast(`Added ${added}`);
-    if (then === 'done') closeScanner();
-    else startCamera();
   }
 
   // ---------- render root ----------
@@ -1131,6 +1365,7 @@
         : state.tab === 'list' ? renderList()
           : state.tab === 'me' ? renderMe()
             : renderMeals();
+    screen.classList.toggle('has-bar', !!screen.querySelector(':scope > .action-bar'));
     $$('#tabbar [data-tab]').forEach((b) => {
       const on = b.dataset.tab === state.tab;
       b.classList.toggle('active', on);
@@ -1254,7 +1489,12 @@
       }
       commit(); window.scrollTo(0, 0);
     } else if (d.slide != null) { state.introSlide = Number(d.slide); commit(); }
-    else if ('scanOpen' in d) openScanner();
+    else if (d.scanKind) switchKind(d.scanKind);
+    else if ('scanOpen' in d) openScanner(d.scanOpen === 'barcode' ? 'barcode' : 'photo');
+    else if ('photoSnap' in d) snapPhoto();
+    else if ('photoRetake' in d) startPhotoCamera();
+    else if ('photoAdd' in d) addPhotoItems();
+    else if ('photoAll' in d) { const all = scan.items.every((it) => it.on); scan.items.forEach((it) => { it.on = !all; }); renderScanPanel(); }
     else if ('scanClose' in d) closeScanner();
     else if ('scanManual' in d) { stopCamera(); scan.mode = 'manual'; renderScanPanel(); }
     else if ('scanRetry' in d) startCamera();
@@ -1342,6 +1582,27 @@
       t.closest('li').classList.toggle('done', t.checked);
       save(); return;
     } else if (t.id === 'scenario') { loadScenario(t.value); return; }
+    else if (t.id === 'photo-file') { const f = t.files && t.files[0]; t.value = ''; if (f) photoFromFile(f); return; }
+    else if (t.dataset.det != null) {
+      const it = scan.items[+t.dataset.det];
+      it.on = t.checked;
+      t.closest('.det').classList.toggle('on', t.checked);
+      const add = $('[data-photo-add]'); if (add) add.textContent = photoAddLabel();
+      const all = $('[data-photo-all]'); if (all) all.textContent = scan.items.every((x) => x.on) ? 'Select none' : 'Select all';
+      return;
+    } else if (t.dataset.detIng != null) {
+      const i = +t.dataset.detIng, it = scan.items[i];
+      it.id = t.value || '__custom';
+      const real = it.id !== '__custom';
+      $(`[data-det-unit="${i}"]`).textContent = real ? INGREDIENTS[it.id].unit : 'pcs';
+      const row = $(`[data-det-row="${i}"]`);
+      row.querySelector('.det-emo').textContent = real ? ingEmoji(it.id) : '🛒';
+      row.querySelector('.det-allergy').innerHTML = allergyTag(it.id);
+      return;
+    } else if (t.dataset.detQty != null) {
+      const v = t.value; scan.items[+t.dataset.detQty].qty = v === '' ? null : Math.max(0, Number(v));
+      return;
+    }
     else if (t.id === 'scan-ing') {
       const u = t.value && t.value !== '__custom' ? INGREDIENTS[t.value].unit : 'pcs';
       $('#scan-unit').textContent = u;

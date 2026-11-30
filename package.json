@@ -1,0 +1,10 @@
+{
+  "name": "fridgeflip",
+  "private": true,
+  "type": "module",
+  "description": "FridgeFlip — mobile & tablet meal-planning prototype",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0"
+  }
+}

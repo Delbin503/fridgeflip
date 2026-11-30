@@ -1,0 +1,12 @@
+{
+  "name": "FridgeFlip",
+  "short_name": "FridgeFlip",
+  "description": "Turn what's in your fridge into tonight's meal.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FFF6EC",
+  "theme_color": "#FFF6EC",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
